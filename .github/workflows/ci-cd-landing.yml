@@ -1,9 +1,9 @@
+
 name: Python application landing
 
 on:
   push:
-    branches: [ "main" ]
-
+    branches: ["main"]
 
 permissions:
   contents: read
@@ -11,24 +11,24 @@ permissions:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up Python 3.14
-      uses: actions/setup-python@v3
-      with:
-        python-version: "3.14"
-    - name: Install dependencies
-      run: pip install -r requirements.txt
+      - uses: actions/checkout@v4
 
-      -name: Construir la imagen
-      run: docker build -t ghcr.io/david-aff/ci-cd4tob:1.0.0 .
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
 
-      -name: login hacia github
-      run: eco "{{secrets.GITHUB_TOKEN}}" | docker login ghcr.io -u ${{github.actor}} --password-stdin
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-      -name: subir la imagen
-      run: docker push ghcr.io/david-aff/ci-cd4tob:1.0.0
+      - name: Construir la imagen
+        run: docker build -t ghcr.io/david-aff/ci-cd4tob:1.0.0 .
 
+      - name: Login hacia GitHub
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Subir la imagen
+        run: docker push ghcr.io/david-aff/ci-cd4tob:1.0.0
