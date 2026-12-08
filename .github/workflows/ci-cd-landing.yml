@@ -32,3 +32,14 @@ jobs:
 
       - name: Subir la imagen
         run: docker push ghcr.io/david-aff/ci-cd4tob:1.0.0
+
+      - name: Probar conexion SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            echo "Conexion exitosa desde GitHub Actions"
+            ls
