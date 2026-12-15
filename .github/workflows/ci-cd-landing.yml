@@ -50,6 +50,6 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           password: ${{ secrets.VPS_PASSWORD }}
-          port: ${{ secrets.VPS_PORT }}
+          port: ${{ secrets.VPS_HOST_IP }}
           source: "Dockerfile,stack.yml"
           target: "/home/${{ secrets.VPS_USER }}/desplegar"
